@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Jhonatan Oliveira — Power BI, Excel avançado e SQL. Dashboards, planilhas automatizadas e indicadores logísticos e operacionais para pequenas e médias empresas." />
+  <title>Jhonatan Oliveira — Power BI, Excel e SQL | Dashboards e Indicadores</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --bg-2:#0f1a2e;
+      --card:#ffffff;
+      --card-soft:#f4f7fb;
+      --text:#14213d;
+      --muted:#5b6b82;
+      --line:#dbe4f0;
+      --accent:#0ea5a4;
+      --accent-2:#2563eb;
+      --accent-soft:#e6f7f7;
+      --warning:#fff7e6;
+      --radius:18px;
+      --shadow:0 18px 45px rgba(11,18,32,.16);
+      --max:1120px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(14,165,164,.28), transparent 60%),
+        radial-gradient(900px 520px at 90% 0%, rgba(37,99,235,.25), transparent 60%),
+        linear-gradient(180deg,var(--bg) 0,var(--bg-2) 430px,#eef3f9 431px,#f7f9fc 100%);
+      line-height:1.55;
+    }
+    a{color:inherit}
+    .wrap{width:min(var(--max),calc(100% - 32px));margin:0 auto}
+    header{
+      position:sticky;top:0;z-index:20;
+      backdrop-filter:blur(14px);
+      background:rgba(11,18,32,.72);
+      border-bottom:1px solid rgba(255,255,255,.10);
+      color:#fff;
+    }
+    .nav{
+      min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:18px;
+    }
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:-.02em}
+    .mark{
+      width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      color:#fff;font-weight:900;box-shadow:0 10px 24px rgba(14,165,164,.35);
+    }
+    .brand small{display:block;color:#b9c7dc;font-weight:600;letter-spacing:0}
+    .links{display:flex;gap:18px;align-items:center;font-size:.95rem}
+    .links a{text-decoration:none;color:#dbe7f7}
+    .links a:hover{color:#fff}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      border:0;border-radius:999px;padding:12px 18px;
+      font-weight:800;text-decoration:none;cursor:pointer;
+      transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+      white-space:nowrap;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 12px 28px rgba(37,99,235,.28)}
+    .btn-ghost{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.22)}
+    .btn-light{background:#fff;color:var(--text);border:1px solid var(--line)}
+    .hero{color:#fff;padding:64px 0 54px}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
+    .eyebrow{
+      display:inline-flex;gap:8px;align-items:center;
+      padding:7px 11px;border-radius:999px;
+      background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);
+      color:#d9f7f6;font-size:.88rem;font-weight:750;
+    }
+    h1{font-size:clamp(2.25rem,5vw,4.35rem);line-height:.98;letter-spacing:-.055em;margin:20px 0 18px}
+    h1 .grad{background:linear-gradient(90deg,#5eead4,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{font-size:clamp(1.02rem,2vw,1.22rem);color:#cbd8ea;max-width:680px;margin:0 0 26px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+    .proof{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:680px}
+    .proof div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px}
+    .proof strong{display:block;font-size:1.05rem}
+    .proof span{color:#b9c7dc;font-size:.88rem}
+    .panel{
+      background:rgba(255,255,255,.96);color:var(--text);border-radius:24px;
+      padding:22px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.5);
+    }
+    .panel h2{margin:0 0 6px;font-size:1.25rem;letter-spacing:-.02em}
+    .panel p{margin:0;color:var(--muted)}
+    .mini-dashboard{margin-top:18px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fbfdff}
+    .mini-top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);font-weight:800;font-size:.92rem}
+    .dotrow{display:flex;gap:6px}.dot{width:9px;height:9px;border-radius:50%;background:#cbd5e1}.dot:nth-child(1){background:#fb7185}.dot:nth-child(2){background:#fbbf24}.dot:nth-child(3){background:#34d399}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px}
+    .kpi{background:var(--card-soft);border:1px solid var(--line);border-radius:14px;padding:12px}
+    .kpi span{display:block;color:var(--muted);font-size:.78rem;font-weight:750;text-transform:uppercase;letter-spacing:.04em}
+    .kpi strong{font-size:1.25rem;letter-spacing:-.03em}
+    .bars{display:flex;align-items:end;gap:8px;height:112px;padding:0 14px 16px}
+    .bar{flex:1;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--accent),var(--accent-2));min-height:18px;position:relative}
+    .bar:nth-child(2n){background:linear-gradient(180deg,#38bdf8,#2563eb)}
+    .note{font-size:.82rem;color:var(--muted);margin-top:10px}
+    main{padding:34px 0 70px}
+    section{margin:28px 0}
+    .section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:18px}
+    .section-head h2{font-size:clamp(1.7rem,3vw,2.35rem);line-height:1.05;letter-spacing:-.04em;margin:0}
+    .section-head p{color:var(--muted);max-width:560px;margin:0}
+    .grid{display:grid;gap:16px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+    .card{
+      background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+      padding:22px;box-shadow:0 10px 30px rgba(20,33,61,.06);
+    }
+    .icon{
+      width:46px;height:46px;border-radius:15px;display:grid;place-items:center;
+      background:var(--accent-soft);color:#087f7e;font-weight:950;margin-bottom:14px;
+      font-size:1.05rem;
+    }
+    .card h3{margin:0 0 8px;font-size:1.12rem;letter-spacing:-.02em}
+    .card p{margin:0;color:var(--muted)}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .tag{font-size:.82rem;font-weight:750;background:#eef4ff;color:#2456a6;border:1px solid #d7e6ff;padding:6px 9px;border-radius:999px}
+    .price-card{position:relative;display:flex;flex-direction:column}
+    .price-card.featured{border-color:#99e5e3;box-shadow:0 18px 42px rgba(14,165,164,.16)}
+    .badge{
+      position:absolute;top:16px;right:16px;background:#ecfeff;color:#0f766e;
+      border:1px solid #99f6e4;border-radius:999px;padding:5px 9px;font-size:.78rem;font-weight:850;
+    }
+    .price{font-size:2rem;font-weight:950;letter-spacing:-.05em;margin:12px 0 2px}
+    .price small{font-size:.92rem;color:var(--muted);letter-spacing:0;font-weight:700}
+    ul{margin:16px 0 0;padding-left:19px;color:var(--muted)}
+    li{margin:7px 0}
+    .price-card .btn{margin-top:auto;padding-top:12px}
+    .price-card .spacer{height:20px}
+    .split{display:grid;grid-template-columns:.95fr 1.05fr;gap:16px;align-items:stretch}
+    .timeline{display:grid;gap:12px}
+    .job{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#fff}
+    .job time{font-weight:850;color:#2456a6}
+    .job h3{margin:0 0 4px;font-size:1rem}
+    .job p{margin:0;color:var(--muted)}
+    .checklist{display:grid;gap:12px}
+    .check{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+    .check b{width:28px;height:28px;flex:0 0 28px;border-radius:50%;display:grid;place-items:center;background:#dcfce7;color:#15803d}
+    .check p{margin:0;color:var(--muted)}
+    .check strong{color:var(--text)}
+    .estimator{background:linear-gradient(135deg,#0f766e,#2563eb);color:#fff;border-radius:24px;padding:26px;box-shadow:var(--shadow)}
+    .estimator h2{margin:0 0 8px;letter-spacing:-.03em}
+    .estimator p{color:#dbeafe;margin:0 0 20px;max-width:720px}
+    .form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    label{font-weight:800;font-size:.9rem}
+    select,input,textarea{
+      width:100%;margin-top:7px;border:1px solid rgba(255,255,255,.28);
+      background:rgba(255,255,255,.96);color:var(--text);border-radius:13px;
+      padding:12px 13px;font:inherit;outline:none;
+    }
+    select:focus,input:focus,textarea:focus{box-shadow:0 0 0 4px rgba(94,234,212,.35);border-color:#5eead4}
+    .result{
+      margin-top:16px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
+      border-radius:16px;padding:16px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;
+    }
+    .result strong{font-size:1.45rem;letter-spacing:-.03em}
+    .result span{color:#dbeafe}
+    .faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px 19px}
+    .faq details+details{margin-top:10px}
+    .faq summary{cursor:pointer;font-weight:850}
+    .faq p{color:var(--muted);margin:10px 0 0}
+    .cta{
+      background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;
+      display:flex;justify-content:space-between;gap:22px;align-items:center;box-shadow:0 14px 36px rgba(20,33,61,.08);
+    }
+    .cta h2{margin:0 0 8px;letter-spacing:-.035em}
+    .cta p{margin:0;color:var(--muted);max-width:680px}
+    footer{color:#64748b;padding:28px 0 42px;font-size:.92rem}
+    .footer-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media (max-width:900px){
+      .links{display:none}
+      .hero-grid,.split{grid-template-columns:1fr}
+      .grid-3,.form-grid{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .section-head{display:block}
+      .section-head p{margin-top:8px}
+      .cta{display:block}
+      .cta .btn{margin-top:18px;width:100%}
+    }
+    @media (max-width:560px){
+      .wrap{width:min(100% - 24px,var(--max))}
+      .hero{padding:42px 0 38px}
+      .proof{grid-template-columns:1fr}
+      .kpis{grid-template-columns:1fr}
+      .job{grid-template-columns:1fr;gap:4px}
+      .brand small{display:none}
+      .nav .btn{padding:10px 13px;font-size:.9rem}
+      .result{display:block}
+      .result .btn{margin-top:12px;width:100%}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .btn{transition:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="Jhonatan Oliveira — início">
+        <span class="mark" aria-hidden="true">JO</span>
+        <span>Jhonatan Oliveira<small>Power BI • Excel • SQL</small></span>
+      </a>
+      <nav class="links" aria-label="Navegação principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#precos">Preços</a>
+        <a href="#experiencia">Experiência</a>
+        <a href="#processo">Como funciona</a>
+        <a href="#faq">Dúvidas</a>
+      </nav>
+      <a class="btn btn-primary" href="#orcamento">Pedir orçamento</a>
+    </div>
+  </header>
+
+  <div class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Dashboards e planilhas para decidir sem achismo</span>
+        <h1>Dados da operação virando <span class="grad">indicadores claros.</span></h1>
+        <p class="lead">
+          Sou Jhonatan Oliveira, profissional de logística e dados. Crio dashboards em Power BI,
+          planilhas Excel automatizadas e consultas SQL para acompanhar vendas, estoque, fretes,
+          produtividade, OTIF, custos e outros indicadores do dia a dia.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#precos">Ver pacotes e preços</a>
+          <a class="btn btn-ghost" href="#servicos">Conhecer os serviços</a>
+        </div>
+        <div class="proof" aria-label="Resumo profissional">
+          <div><strong>Logística + dados</strong><span>Experiência operacional real</span></div>
+          <div><strong>Excel • SQL • Power BI</strong><span>Nível avançado informado</span></div>
+          <div><strong>ABC e remoto</strong><span>Base em São Bernardo do Campo/SP</span></div>
+        </div>
+      </div>
+
+      <aside class="panel" aria-label="Exemplo ilustrativo de painel de indicadores">
+        <h2>Um painel bom responde rápido</h2>
+        <p>Exemplo visual ilustrativo, sem dados de cliente: os números abaixo são apenas demonstração de layout.</p>
+        <div class="mini-dashboard">
+          <div class="mini-top">
+            <span>Indicadores operacionais</span>
+            <span class="dotrow" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><span>OTIF</span><strong>94,2%</strong></div>
+            <div class="kpi"><span>Custo / entrega</span><strong>R$ 18,40</strong></div>
+            <div class="kpi"><span>Produtividade</span><strong>+12%</strong></div>
+          </div>
+          <div class="bars" aria-hidden="true">
+            <div class="bar" style="height:42%"></div>
+            <div class="bar" style="height:58%"></div>
+            <div class="bar" style="height:50%"></div>
+            <div class="bar" style="height:72%"></div>
+            <div class="bar" style="height:66%"></div>
+            <div class="bar" style="height:86%"></div>
+            <div class="bar" style="height:78%"></div>
+            <div class="bar" style="height:96%"></div>
+          </div>
+        </div>
+        <p class="note">A entrega pode incluir tratamento dos dados, medidas, filtros, documentação simples e orientação de atualização.</p>
+      </aside>
+    </div>
+  </div>
+
+  <main>
+    <section class="wrap" id="servicos">
+      <div class="section-head">
+        <h2>Serviços</h2>
+        <p>Projetos pequenos e bem definidos primeiro: escopo claro, prazo combinado e entrega que você consegue usar e atualizar.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">BI</div>
+          <h3>Dashboards Power BI</h3>
+          <p>Painéis de vendas, operação, estoque, frete, produtividade e custos, com filtros por período, unidade, cliente, produto ou responsável.</p>
+          <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">KPIs</span></div>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">XL</div>
+          <h3>Planilhas Excel automatizadas</h3>
+          <p>Controles de estoque, pedidos, entregas, custos e relatórios recorrentes com fórmulas, validações, tabelas dinâmicas e visual limpo.</p>
+          <div class="tags"><span class="tag">Excel avançado</span><span class="tag">Automação</span><span class="tag">Relatórios</span></div>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">SQL</div>
+          <h3>SQL e organização de dados</h3>
+          <p>Consultas, limpeza, padronização e cruzamento de bases para transformar arquivos soltos em informação confiável para análise.</p>
+          <div class="tags"><span class="tag">SQL</span><span class="tag">Banco de dados</span><span class="tag">Qualidade de dados</span></div>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">LOG</div>
+          <h3>Indicadores logísticos</h3>
+          <p>OTIF, produtividade, custos, expedição, picking, inventário, transporte e carregamento acompanhados de forma simples e visual.</p>
+          <div class="tags"><span class="tag">OTIF</span><span class="tag">Custos</span><span class="tag">Expedição</span></div>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">↻</div>
+          <h3>Automatização de relatórios</h3>
+          <p>Redução do trabalho manual de copiar, colar e conferir planilhas, com um fluxo de atualização mais seguro e repetível.</p>
+          <div class="tags"><span class="tag">Rotina</span><span class="tag">Padronização</span><span class="tag">Tempo</span></div>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">?</div>
+          <h3>Diagnóstico de planilha ou painel</h3>
+          <p>Revisão do que você já tem, identificação de erros e gargalos e proposta objetiva do que vale corrigir, simplificar ou reconstruir.</p>
+          <div class="tags"><span class="tag">Revisão</span><span class="tag">Melhoria</span><span class="tag">Clareza</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="precos">
+      <div class="section-head">
+        <h2>Preços iniciais</h2>
+        <p>Valores de referência para começar. O orçamento final depende das fontes de dados, quantidade de telas, regras de cálculo e prazo.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card price-card">
+          <h3>Planilha automatizada</h3>
+          <p>Para controle ou relatório em Excel com escopo definido.</p>
+          <div class="price">R$ 300–500</div>
+          <ul>
+            <li>Uma planilha principal organizada</li>
+            <li>Fórmulas, validações e formatação</li>
+            <li>Resumo ou relatório de acompanhamento</li>
+            <li>Orientação básica de uso</li>
+          </ul>
+          <div class="spacer"></div>
+          <a class="btn btn-light" href="#orcamento" data-service="planilha">Orçar planilha</a>
+        </article>
+
+        <article class="card price-card featured">
+          <span class="badge">Mais procurado</span>
+          <h3>Dashboard</h3>
+          <p>Power BI ou Excel para acompanhar os principais indicadores.</p>
+          <div class="price">R$ 600–900</div>
+          <ul>
+            <li>Tratamento de uma fonte principal</li>
+            <li>Indicadores e gráficos essenciais</li>
+            <li>Filtros por período e categorias</li>
+            <li>Explicação de atualização</li>
+          </ul>
+          <div class="spacer"></div>
+          <a class="btn btn-primary" href="#orcamento" data-service="dashboard">Orçar dashboard</a>
+        </article>
+
+        <article class="card price-card">
+          <h3>Projeto maior</h3>
+          <p>Várias fontes, SQL, automação ou regras mais complexas.</p>
+          <div class="price">R$ 1.000–1.800</div>
+          <ul>
+            <li>Integração ou cruzamento de bases</li>
+            <li>Consultas SQL quando aplicável</li>
+            <li>Mais telas, medidas e validações</li>
+            <li>Documentação do fluxo de dados</li>
+          </ul>
+          <div class="spacer"></div>
+          <a class="btn btn-light" href="#orcamento" data-service="projeto">Orçar projeto maior</a>
+        </article>
+      </div>
+      <div class="card" style="margin-top:16px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap">
+        <div>
+          <h3 style="margin-bottom:4px">Ajuste pequeno</h3>
+          <p>Correção pontual, nova coluna, gráfico, filtro ou fórmula em arquivo existente.</p>
+        </div>
+        <strong style="font-size:1.35rem;letter-spacing:-.03em">a partir de R$ 150</strong>
+      </div>
+    </section>
+
+    <section class="wrap" id="experiencia">
+      <div class="section-head">
+        <h2>Experiência real</h2>
+        <p>Sem avaliações ou clientes inventados: abaixo está o resumo profissional que sustenta o serviço.</p>
+      </div>
+      <div class="split">
+        <div class="timeline">
+          <article class="job">
+            <time>Atual</time>
+            <div>
+              <h3>Supervisor de Operação — JSL / operação Ultragaz</h3>
+              <p>Gestão de pessoas, segurança, performance, resultados operacionais, custos e transporte de produtos perigosos. Gestão direta de equipe de 55 pessoas informada por Jhonatan.</p>
+            </div>
+          </article>
+          <article class="job">
+            <time>2025–2026</time>
+            <div>
+              <h3>Analista de Planejamento Logístico Pleno — JSL / Mercedes-Benz</h3>
+              <p>Planejamento logístico em São Bernardo do Campo, com atuação ligada a transporte, carregamento, estoque, inventário, picking e expedição.</p>
+            </div>
+          </article>
+          <article class="job">
+            <time>2017–2021</time>
+            <div>
+              <h3>Suporte e supervisão de operações — Allianz</h3>
+              <p>Experiência em suporte de operações e supervisão, base importante para entender usuário, processo e urgência operacional.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="checklist">
+          <div class="check"><b aria-hidden="true">✓</b><p><strong>Formação:</strong> MBA em Ciência de Dados e Inteligência Artificial; tecnólogo em Análise e Desenvolvimento de Sistemas; técnico em Logística.</p></div>
+          <div class="check"><b aria-hidden="true">✓</b><p><strong>Ferramentas:</strong> Excel, SQL e Power BI avançados, além de conhecimento em Python e sistemas/rotinas logísticas como TWMS, E-JSL, CT-e e MDF-e.</p></div>
+          <div class="check"><b aria-hidden="true">✓</b><p><strong>Indicadores acompanhados:</strong> produtividade, DRE, OTIF e custos.</p></div>
+          <div class="check"><b aria-hidden="true">✓</b><p><strong>Atendimento:</strong> remoto para projetos de dados e planilhas; base em São Bernardo do Campo, no ABC paulista.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="processo">
+      <div class="section-head">
+        <h2>Como funciona</h2>
+        <p>Um processo simples para evitar retrabalho e deixar claro o que será entregue.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">1</div>
+          <h3>Entendimento</h3>
+          <p>Você mostra o arquivo, sistema ou problema. Definimos objetivo, indicadores, fontes e prazo.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">2</div>
+          <h3>Construção e validação</h3>
+          <p>Organizo os dados, monto a planilha ou painel e valido os principais números com você.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">3</div>
+          <h3>Entrega orientada</h3>
+          <p>Você recebe o arquivo/painel e uma explicação objetiva de como atualizar e interpretar.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="orcamento">
+      <div class="estimator">
+        <h2>Estimativa rápida</h2>
+        <p>Selecione o tipo de trabalho para ver a faixa inicial aprovada. Isto não fecha contrato: o valor final só é confirmado depois de entender os dados e o escopo.</p>
+        <form id="estimate-form">
+          <div class="form-grid">
+            <label>
+              Tipo de serviço
+              <select id="service" name="service">
+                <option value="planilha">Planilha Excel automatizada</option>
+                <option value="dashboard" selected>Dashboard Power BI ou Excel</option>
+                <option value="projeto">Projeto maior / SQL / várias fontes</option>
+                <option value="ajuste">Ajuste pequeno</option>
+              </select>
+            </label>
+            <label>
+              Quantidade de fontes de dados
+              <select id="sources" name="sources">
+                <option value="1">1 fonte</option>
+                <option value="2">2 fontes</option>
+                <option value="3">3 ou mais fontes</option>
+              </select>
+            </label>
+            <label>
+              Prazo desejado
+              <select id="deadline" name="deadline">
+                <option value="normal">Normal, combinando escopo</option>
+                <option value="curto">Curto / prioridade</option>
+                <option value="flexivel">Flexível</option>
+              </select>
+            </label>
+          </div>
+          <div class="result" aria-live="polite">
+            <div>
+              <span>Faixa inicial estimada</span><br />
+              <strong id="estimate-value">R$ 600–900</strong>
+              <div id="estimate-note">Dashboard com indicadores essenciais e uma fonte principal.</div>
+            </div>
+            <button class="btn btn-light" type="button" id="copy-summary">Copiar resumo do pedido</button>
+          </div>
+          <p class="note" style="color:#dbeafe" id="copy-feedback" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="wrap faq" id="faq">
+      <div class="section-head">
+        <h2>Dúvidas frequentes</h2>
+        <p>Respostas diretas antes de você pedir orçamento.</p>
+      </div>
+      <details>
+        <summary>Você trabalha com dados bagunçados?</summary>
+        <p>Sim. Parte do trabalho é limpar, padronizar e organizar as bases. Se a bagunça exigir um projeto maior, isso é apontado antes do fechamento.</p>
+      </details>
+      <details>
+        <summary>Preciso ter Power BI pago?</summary>
+        <p>Depende de como você quer usar e compartilhar o painel. Para muitos casos, dá para começar com Excel ou com o arquivo do Power BI Desktop; a melhor opção é definida no escopo.</p>
+      </details>
+      <details>
+        <summary>Você faz só o visual do dashboard?</summary>
+        <p>Não. O foco é o indicador estar certo: fonte, regra de cálculo, filtro e atualização importam tanto quanto o gráfico.</p>
+      </details>
+      <details>
+        <summary>Como o pagamento é combinado?</summary>
+        <p>O valor, prazo e forma de pagamento são combinados antes do início, preferencialmente pela plataforma onde o projeto for fechado ou por acordo claro entre as partes.</p>
+      </details>
+      <details>
+        <summary>Você atende empresas fora do ABC?</summary>
+        <p>Sim, projetos de planilhas, SQL e dashboards podem ser feitos remotamente. A base presencial é São Bernardo do Campo/SP.</p>
+      </details>
+    </section>
+
+    <section class="wrap">
+      <div class="cta">
+        <div>
+          <h2>Tem uma planilha ou indicador travando sua rotina?</h2>
+          <p>Descreva o problema, as fontes de dados e o prazo. A primeira resposta já pode indicar o caminho, a faixa de investimento e o que precisa ser validado.</p>
+        </div>
+        <a class="btn btn-primary" href="#orcamento">Montar pedido de orçamento</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>© <span id="year"></span> Jhonatan Oliveira — Power BI, Excel, SQL e indicadores operacionais.</span>
+      <span>São Bernardo do Campo/SP • Atendimento remoto</span>
+    </div>
+  </footer>
+
+  <script>
+    const estimates = {
+      planilha: {
+        value: "R$ 300–500",
+        note: "Planilha automatizada com escopo definido e relatório de acompanhamento."
+      },
+      dashboard: {
+        value: "R$ 600–900",
+        note: "Dashboard com indicadores essenciais e uma fonte principal."
+      },
+      projeto: {
+        value: "R$ 1.000–1.800",
+        note: "Projeto com várias fontes, SQL, automação ou regras mais complexas."
+      },
+      ajuste: {
+        value: "a partir de R$ 150",
+        note: "Ajuste pontual em arquivo existente, após verificar o arquivo."
+      }
+    };
+
+    const service = document.getElementById("service");
+    const sources = document.getElementById("sources");
+    const deadline = document.getElementById("deadline");
+    const estimateValue = document.getElementById("estimate-value");
+    const estimateNote = document.getElementById("estimate-note");
+    const copyButton = document.getElementById("copy-summary");
+    const copyFeedback = document.getElementById("copy-feedback");
+
+    function updateEstimate() {
+      const selected = estimates[service.value];
+      let note = selected.note;
+
+      if (sources.value === "3" && service.value !== "projeto") {
+        note += " Com 3 ou mais fontes, pode migrar para a faixa de projeto maior.";
+      } else if (sources.value === "2") {
+        note += " Com 2 fontes, o valor tende ao topo da faixa.";
+      }
+
+      if (deadline.value === "curto") {
+        note += " Prazo curto precisa ser confirmado antes do fechamento.";
+      }
+
+      estimateValue.textContent = selected.value;
+      estimateNote.textContent = note;
+      copyFeedback.textContent = "";
+    }
+
+    [service, sources, deadline].forEach((field) => {
+      field.addEventListener("change", updateEstimate);
+    });
+
+    document.querySelectorAll("[data-service]").forEach((link) => {
+      link.addEventListener("click", () => {
+        service.value = link.dataset.service;
+        updateEstimate();
+      });
+    });
+
+    copyButton.addEventListener("click", async () => {
+      const serviceText = service.options[service.selectedIndex].text;
+      const sourcesText = sources.options[sources.selectedIndex].text;
+      const deadlineText = deadline.options[deadline.selectedIndex].text;
+      const summary = [
+        "Olá, Jhonatan. Quero um orçamento freelance.",
+        `Serviço: ${serviceText}.`,
+        `Fontes de dados: ${sourcesText}.`,
+        `Prazo desejado: ${deadlineText}.`,
+        `Faixa inicial vista na página: ${estimateValue.textContent}.`,
+        "Problema/indicadores que preciso acompanhar: "
+      ].join("\n");
+
+      try {
+        await navigator.clipboard.writeText(summary);
+        copyFeedback.textContent = "Resumo copiado. É só colar na conversa e completar o problema/indicadores.";
+      } catch (error) {
+        copyFeedback.textContent = summary;
+      }
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    updateEstimate();
+  </script>
+</body>
+</html>
